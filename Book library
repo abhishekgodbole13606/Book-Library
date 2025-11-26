@@ -1,0 +1,56 @@
+#include <stdio.h>
+#include <string.h>
+
+
+int main() {
+   
+    int n;
+   
+    printf("Enter the number of books available : ");
+    scanf("%d", &n);
+    printf("\n");
+   
+    char books[n][20];
+    char prices[n][20];
+   
+    for(int i=0; i<n; i++)
+    {
+        printf("Enter the name of book %d : ", i+1);
+        scanf("%s", &books[i]);
+       
+        printf("Enter the price of book %d : ", i+1);
+        scanf("%s", &prices[i]);
+       
+        printf("\n");
+    }
+   
+    for(int i=0; i<n; i++)
+    {
+        printf("%s - ", books[i]);
+        printf("%s", prices[i]);
+        printf("\n");
+    }
+    printf("\n");
+   
+    char name[20];
+    printf("Enter the name of the required book  : ");
+    scanf("%s", &name);
+   
+    int flag = 0;
+   
+    for(int i = 0; i < n; i++)
+    {
+        if(strcmp(name, books[i]) == 0)
+        {
+            printf("The book is available.\n");
+            printf("The price of the book is: %s\n", prices[i]);
+            flag = 1;
+        }
+    }
+   
+    if (flag==0)
+    {
+        printf("The book is not available.");
+    }
+    return 0;
+}
